@@ -1,0 +1,15 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Primary",
+  "enabledCssSnippets": [
+    "dashboard",
+    "Movies",
+    "Default theme",
+    "MultColumn",
+    "canvas",
+    "smaller canvas text",
+    "claude-callout"
+  ],
+  "accentColor": "",
+  "showRibbon": true
+}

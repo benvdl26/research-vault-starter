@@ -1,0 +1,9 @@
+/* Callout for content added by Claude to notes outside 14 - AIOS.
+   Usage:
+   > [!claude] Claude
+   > Added content here.
+*/
+.callout[data-callout="claude"] {
+  --callout-color: 168, 85, 247; /* purple */
+  --callout-icon: lucide-bot;
+}

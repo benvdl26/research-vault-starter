@@ -1,0 +1,8 @@
+.canvas-path-label {
+  font-size: 12px !important; /* Adjust px value as needed */
+}
+
+.canvas-path-label {
+  --my-zoom-multiplier: calc(var(--zoom-multiplier) * 0.85); /* Adjust scale factor */
+  font-size: calc(var(--font-ui-large) * var(--my-zoom-multiplier));
+}

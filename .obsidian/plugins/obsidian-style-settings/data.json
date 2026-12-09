@@ -1,0 +1,16 @@
+{
+  "primary-theme@@alt-folder-icons": true,
+  "primary-theme@@colorful-folders_text": true,
+  "primary-theme@@colorful-folders_background": false,
+  "primary-theme@@colorful-folders_collapse-indicator": false,
+  "primary-theme@@colorful-folders_inherit-color": true,
+  "primary-theme@@h1-color@@dark": "#EF3B3B",
+  "primary-theme@@h2-color@@dark": "#EB6A14",
+  "primary-theme@@h3-color@@dark": "#E5AA1F",
+  "primary-theme@@h4-color@@dark": "#2EA873",
+  "primary-theme@@h5-color@@dark": "#4DB2D1",
+  "primary-theme@@h6-color@@dark": "#8A87D9",
+  "primary-theme@@bold-color@@dark": "#CBBBBB",
+  "primary-theme@@bold-color@@light": "#000000",
+  "primary-theme@@italic-color@@dark": "#CBBBBB"
+}
