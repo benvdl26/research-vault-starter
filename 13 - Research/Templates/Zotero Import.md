@@ -4,7 +4,7 @@
 const { execFile } = require("child_process");
 const vault = app.vault.adapter.getBasePath();
 const script = vault + "/Scripts/zotero-import.mjs";
-const base = ["--no-warnings", script, "--vault", vault, "--apply"];
+const base = ["--no-warnings", script, "--vault", vault, "--apply", "--include-groups"];
 const run = (extra) => new Promise((resolve) => {
   execFile("node", [...base, ...extra], { windowsHide: true, timeout: 600000 }, (err, stdout, stderr) => {
     resolve({ err, out: (stdout || "") + (stderr || "") });
