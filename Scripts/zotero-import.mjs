@@ -62,6 +62,15 @@ walk(notesDir);
 
 // 2b. --add-pdfs: for notes I already created that have no PDF link, check whether Zotero has a PDF for the item now.
 // Copies the PDF into "13 - Research/Papers" and adds a `pdf` property and a PDF link to that note. Nothing else is changed.
+// All live (not trashed) top-level items in every library, with normalised title and DOI, for matching.
+let _cand;
+const candidates = () => _cand ??= all(`
+  select i.itemID,
+    (select v.value from itemData d join fields f using(fieldID) join itemDataValues v using(valueID) where d.itemID = i.itemID and f.fieldName = 'title') title,
+    (select v.value from itemData d join fields f using(fieldID) join itemDataValues v using(valueID) where d.itemID = i.itemID and f.fieldName = 'DOI') doi
+  from items i join itemTypes t using(itemTypeID)
+  where t.typeName not in ('attachment','note','annotation') and i.itemID not in (select itemID from deletedItems)`)
+  .map((r) => ({ itemID: r.itemID, title: normT(r.title), doi: r.doi ? normD(r.doi) : '' }));
 if (args.includes('--add-pdfs')) {
   const found = [];
   if (fs.existsSync(notesDir)) {
@@ -69,13 +78,22 @@ if (args.includes('--add-pdfs')) {
       if (!f.endsWith('.md')) continue;
       const np = path.join(notesDir, f);
       const s = fs.readFileSync(np, 'utf8');
-      const key = s.match(/^zotero_key:\s*"?([A-Z0-9]{8})"?\s*$/m)?.[1];
+      const key = s.match(/^zotero_key:s*"?([A-Z0-9]{8})"?s*$/m)?.[1];
       if (!key || /^pdf:/m.test(s)) continue;
-      const att = all(`
+      const pdfOf = (where, ...p) => all(`
         select a.key, ia.path from itemAttachments ia join items a on a.itemID = ia.itemID
         join items p on p.itemID = ia.parentItemID
-        where p.key = ? and ia.contentType = 'application/pdf' and ia.linkMode in (0, 1)
-          and a.itemID not in (select itemID from deletedItems) order by ia.itemID`, key)[0];
+        where ${where} and ia.contentType = 'application/pdf' and ia.linkMode in (0, 1)
+          and a.itemID not in (select itemID from deletedItems) order by ia.itemID`, ...p)[0];
+      let att = pdfOf('p.key = ?', key);
+      if (!att) {
+        // The note's item may have moved to another library (e.g. a group library) or been trashed: match by DOI, then title.
+        const nd = normD(s.match(/^doi:s*"?(S+?)"?s*$/m)?.[1]);
+        const nt = normT(s.match(/^title:s*"?(.+?)"?s*$/m)?.[1]);
+        for (const c of candidates()) {
+          if ((nd && c.doi === nd) || (nt.length > 15 && c.title === nt)) { att = pdfOf('p.itemID = ?', c.itemID); if (att) break; }
+        }
+      }
       if (!att || !att.path) continue;
       const src = att.path.startsWith('storage:') ? path.join(zoteroDir, 'storage', att.key, att.path.slice(8)) : att.path;
       if (!fs.existsSync(src)) continue;
