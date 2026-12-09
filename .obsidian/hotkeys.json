@@ -7,15 +7,6 @@
       "key": "="
     }
   ],
-  "bases:insert": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "B"
-    }
-  ],
   "omnisearch:show-modal": [
     {
       "modifiers": [

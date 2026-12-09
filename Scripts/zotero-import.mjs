@@ -207,7 +207,7 @@ function ensureIndexNote(name) {
   if (noteNames.has(name.toLowerCase())) return;
   fs.mkdirSync(indexDir, { recursive: true });
   const body = ['---', 'indexes:', 'sources:', `created: ${created}`, 'tags:', '  - claude', '  - linker-exclude', '---', `# ${name}`, '',
-    '#### Papers', '', '```base', 'filters:', '  and:', '    - file.inFolder("13 - Research/Source notes")', '    - file.hasLink(this.file)', 'views:', '  - type: table', '    name: Papers', '    order:', '      - file.name', '      - year', '      - journal', '    sort:', '      - property: file.name', '        direction: ASC', '```', ''].join('\n');
+    '#### Papers', '', '```dataview', 'TABLE WITHOUT ID file.link AS Paper, year AS Year, journal AS Journal', 'FROM "13 - Research/Source notes"', 'WHERE contains(file.outlinks, this.file.link)', 'SORT year DESC', '```', ''].join('\n');
   fs.writeFileSync(path.join(indexDir, name + '.md'), body, { flag: 'wx' });
   noteNames.add(name.toLowerCase());
   console.log('Created index note:', name);

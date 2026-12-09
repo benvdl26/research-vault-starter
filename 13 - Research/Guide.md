@@ -1,3 +1,6 @@
+---
+modified: Wednesday, December 9th 2026, 8:47:41 pm
+---
 # Research guide
 
 ## Install
@@ -11,7 +14,7 @@
 - **PDF++**: open a PDF in `Papers`, select text, pick a color to copy a link plus the quote. Paste into a note. Backlinks highlight in the PDF.
 - **Zotero import**: command palette → "Templater: Zotero Import.md". Makes one note per Zotero item in `Source notes` and copies PDFs to `Papers`. Safe to rerun. Optional: bind a hotkey.
 - **ZotLit**: browse, cite and pull annotations (needs Zotero + the ZotLit add-on).
-- **Omnisearch** (Ctrl+0): search notes and PDFs. **Bases/Dataview**: tables of papers and tasks.
+- **Omnisearch** (Ctrl+0): search notes and PDFs. **Dataview**: tables of papers and tasks.
 
 ## Note structure
 Inspired by The Effortless Academic: read once, capture once, build up.
